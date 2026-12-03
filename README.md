@@ -1,0 +1,2 @@
+# jobX
+Mobile-first freelance opportunity discovery MVP. Demo listings only; filters, profile matching, bookmarks and notification preferences persist locally. No authentication, live Upwork integration, payment collection or email delivery. Run npm install and npm run dev. Production integration requires authorized listing access, a separate database, billing and notification services.
