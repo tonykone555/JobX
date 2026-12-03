@@ -1,0 +1,1 @@
+import './style.css'; export const metadata={title:'jobX — Find work that fits you',description:'Discover personalized freelance opportunities.'}; export default function Layout({children}){return <html lang="en"><body>{children}</body></html>}
