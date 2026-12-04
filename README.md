@@ -1,2 +1,5 @@
 # jobX
 Mobile-first freelance opportunity discovery MVP. Demo listings only; filters, profile matching, bookmarks and notification preferences persist locally. No authentication, live Upwork integration, payment collection or email delivery. Run npm install and npm run dev. Production integration requires authorized listing access, a separate database, billing and notification services.
+
+## Free personal MCP preview
+Run locally only. Install dependencies with npm install. Set UPWORK_GATEWAY_TOKEN to a randomly generated secret of at least 32 characters in your local shell. Start npm run upwork:local and open the OAuth URL printed in the terminal. Complete sign-in. In a separate shell set the same UPWORK_GATEWAY_TOKEN and UPWORK_GATEWAY_URL=http://127.0.0.1:4319/search, then run npm run dev -- --hostname 127.0.0.1. Open http://localhost:3000 and use Search live jobs. Do not expose the loopback gateway via a tunnel or share credentials. OAuth compatibility and live retrieval have not yet been verified. Hosted access remains subject to provider authorization; no payment is required by jobX.
