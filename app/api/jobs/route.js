@@ -2,7 +2,8 @@
 // The gateway must implement the find_jobs search contract and normalize results.
 // Never expose credentials or enable shared commercial use without approval.
 export async function POST(request){
- if(process.env.UPWORK_COMMERCIAL_AUTHORIZED!=="true"||!process.env.UPWORK_GATEWAY_URL||!process.env.UPWORK_GATEWAY_TOKEN)return Response.json({error:"Live Upwork access is not configured. You can explore the demo filters."},{status:503});
+ const local=process.env.NODE_ENV==="development"&&process.env.UPWORK_GATEWAY_URL==="http://127.0.0.1:4319/search";
+ if((!local&&process.env.UPWORK_COMMERCIAL_AUTHORIZED!=="true")||!process.env.UPWORK_GATEWAY_URL||!process.env.UPWORK_GATEWAY_TOKEN)return Response.json({error:"Live Upwork access is not configured. You can explore the demo filters."},{status:503});
  try{
  const {query="",category="All",filters:f={}}=await request.json();
  const params={limit:10,include_full_details:true,sort:({"Newest":"recency","Client rating":"client_rating","Client spending":"client_total_charge"})[f.sort]||"recency"};
