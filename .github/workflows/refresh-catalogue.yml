@@ -1,0 +1,28 @@
+name: Refresh JobX catalogue
+on:
+  schedule:
+    - cron: '37 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: jobx-catalogue
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          set -o pipefail
+          JOBX_REFRESH_REMOTE=1 node scripts/refresh-catalogue.mjs /tmp/catalogue.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Publish the attributed catalogue data snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view jobx-catalogue >/dev/null 2>&1 || gh release create jobx-catalogue --title "JobX catalogue data" --notes "Job listings supplied by Jobicy. Application links and source attribution remain attached. This is data for the JobX site." --latest=false
+          gh release upload jobx-catalogue /tmp/catalogue.json --clobber
